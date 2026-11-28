@@ -10,13 +10,13 @@
     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5 mb-6">
       <div class="flex items-center gap-3 mb-4">
         <div class="grid place-items-center w-10 h-10 rounded-lg bg-primary-100 text-primary-700 dark:bg-emerald-900/40 dark:text-emerald-300"><i data-lucide="store" class="w-5 h-5"></i></div>
-        <div><h3 class="font-semibold text-base">Store Information</h3><p class="text-xs text-gray-500">Identify your business on receipts and reports</p></div>
+        <div><h3 class="font-semibold text-base">Información de la tienda</h3><p class="text-xs text-gray-500">Identifique su negocio en tickets e informes</p></div>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="md:col-span-2"><label class="text-xs font-medium block mb-1">Store Name</label><input name="store_name" value="{{ settings.store_name }}" class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm" /></div>
+        <div class="md:col-span-2"><label class="text-xs font-medium block mb-1">Nombre de la tienda</label><input name="store_name" value="{{ settings.store_name }}" class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm" /></div>
         <div class="md:col-span-2"><label class="text-xs font-medium block mb-1">Address</label><textarea name="address" rows="2" class="w-full rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-1.5 text-sm">{{ settings.address }}</textarea></div>
-        <div><label class="text-xs font-medium block mb-1">Phone</label><input name="phone" value="{{ settings.phone }}" class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm" /></div>
-        <div><label class="text-xs font-medium block mb-1">Email</label><input name="email" type="email" value="{{ settings.email }}" class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm" /></div>
+        <div><label class="text-xs font-medium block mb-1">Teléfono</label><input name="phone" value="{{ settings.phone }}" class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm" /></div>
+        <div><label class="text-xs font-medium block mb-1">Correo electrónico</label><input name="email" type="email" value="{{ settings.email }}" class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm" /></div>
       </div>
     </div>
 
@@ -24,13 +24,13 @@
     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5 mb-6">
       <div class="flex items-center gap-3 mb-4">
         <div class="grid place-items-center w-10 h-10 rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300"><i data-lucide="percent" class="w-5 h-5"></i></div>
-        <div><h3 class="font-semibold text-base">Tax & Currency</h3><p class="text-xs text-gray-500">Configure how money is calculated and displayed</p></div>
+        <div><h3 class="font-semibold text-base">Impuestos y moneda</h3><p class="text-xs text-gray-500">Configure cómo se calcula y muestra el dinero</p></div>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
-          <label class="text-xs font-medium block mb-1">Tax Rate (%)</label>
+          <label class="text-xs font-medium block mb-1">Tasa de impuesto (%)</label>
           <div class="relative"><input name="tax_rate" type="number" step="0.01" min="0" max="100" value="{{ settings.tax_rate }}" class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 pr-8 px-3 text-sm" /><i data-lucide="percent" class="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400"></i></div>
-          <p class="text-[11px] text-gray-500 mt-1">Applied to all sales</p>
+          <p class="text-[11px] text-gray-500 mt-1">Se aplica a todas las ventas</p>
         </div>
         <div>
           <label class="text-xs font-medium block mb-1">Currency</label>
@@ -43,7 +43,7 @@
         <div>
           <label class="text-xs font-medium block mb-1">Symbol</label>
           <input name="currency_symbol" id="symbolInput" value="{{ settings.currency_symbol }}" maxlength="3" class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm" />
-          <p class="text-[11px] text-gray-500 mt-1">Shown on prices & receipts</p>
+          <p class="text-[11px] text-gray-500 mt-1">Se muestra en precios y tickets</p>
         </div>
       </div>
       <div class="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-3 mt-4 flex items-center gap-3">
@@ -59,7 +59,7 @@
     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5 mb-6">
       <div class="flex items-center gap-3 mb-4">
         <div class="grid place-items-center w-10 h-10 rounded-lg bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300"><i data-lucide="receipt" class="w-5 h-5"></i></div>
-        <div><h3 class="font-semibold text-base">Receipt</h3><p class="text-xs text-gray-500">Footer message printed on every receipt</p></div>
+        <div><h3 class="font-semibold text-base">Ticket</h3><p class="text-xs text-gray-500">Mensaje pie de página impreso en cada ticket</p></div>
       </div>
       <div class="space-y-3">
         <div><label class="text-xs font-medium block mb-1">Footer Message</label><textarea name="receipt_footer" rows="2" class="w-full rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-1.5 text-sm">{{ settings.receipt_footer }}</textarea></div>
@@ -78,16 +78,16 @@
       </div>
     </div>
 
-    <!-- Notifications -->
+    <!-- Notificaciones -->
     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5 mb-6">
       <div class="flex items-center gap-3 mb-4">
         <div class="grid place-items-center w-10 h-10 rounded-lg bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300"><i data-lucide="bell" class="w-5 h-5"></i></div>
-        <div><h3 class="font-semibold text-base">Notifications</h3><p class="text-xs text-gray-500">When to alert staff</p></div>
+        <div><h3 class="font-semibold text-base">Notificaciones</h3><p class="text-xs text-gray-500">Cuándo avisar al personal</p></div>
       </div>
       <div class="flex items-center justify-between p-3 rounded-lg border border-gray-200 dark:border-gray-800">
-        <div><p class="text-sm font-medium">Low Stock Alerts</p><p class="text-[11px] text-gray-500">Notify when items fall below their threshold</p></div>
+        <div><p class="text-sm font-medium">Alertas de stock bajo</p><p class="text-[11px] text-gray-500">Notifica cuando los artículos bajen de su umbral</p></div>
         <label class="relative inline-flex items-center cursor-pointer">
-          <input type="checkbox" name="low_stock_alert_enabled" {% if settings.low_stock_alert_enabled %}checked{% endif %} class="sr-only peer" />
+          <input type="checkbox" name="low_stock_alert_activada" {% if settings.low_stock_alert_activada %}checked{% endif %} class="sr-only peer" />
           <div class="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-checked:bg-primary-500 rounded-full peer transition-colors relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
         </label>
       </div>
@@ -97,35 +97,35 @@
     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5 mb-6">
       <div class="flex items-center gap-3 mb-4">
         <div class="grid place-items-center w-10 h-10 rounded-lg bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300"><i data-lucide="mail" class="w-5 h-5"></i></div>
-        <div><h3 class="font-semibold text-base">Email / SMTP</h3><p class="text-xs text-gray-500">Used to send password reset OTPs to staff</p></div>
+        <div><h3 class="font-semibold text-base">Correo / SMTP</h3><p class="text-xs text-gray-500">Se usa para enviar OTPs de restablecimiento de contraseña al personal</p></div>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div><label class="text-xs font-medium block mb-1">SMTP Host</label><input name="smtp_host" value="{{ settings.smtp_host or '' }}" placeholder="smtp.gmail.com" class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm" /></div>
         <div><label class="text-xs font-medium block mb-1">SMTP Port</label><input name="smtp_port" value="{{ settings.smtp_port or '' }}" placeholder="587" class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm" /></div>
         <div><label class="text-xs font-medium block mb-1">SMTP Username</label><input name="smtp_user" value="{{ settings.smtp_user or '' }}" placeholder="user@gmail.com" class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm" /></div>
-        <div><label class="text-xs font-medium block mb-1">SMTP Password</label><input name="smtp_pass" type="password" value="{{ settings.smtp_pass or '' }}" placeholder="App password" class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm" /></div>
-        <div class="md:col-span-2"><label class="text-xs font-medium block mb-1">From Email</label><input name="smtp_from_email" value="{{ settings.smtp_from_email or '' }}" placeholder="noreply@quickpos.store" class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm" /></div>
+        <div><label class="text-xs font-medium block mb-1">SMTP Contraseña</label><input name="smtp_pass" type="password" value="{{ settings.smtp_pass or '' }}" placeholder="Contraseña de aplicación" class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm" /></div>
+        <div class="md:col-span-2"><label class="text-xs font-medium block mb-1">Correo remitente</label><input name="smtp_from_email" value="{{ settings.smtp_from_email or '' }}" placeholder="noreply@quickpos.store" class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm" /></div>
       </div>
-      <p class="text-[11px] text-gray-500 mt-2">For Gmail use <strong>smtp.gmail.com</strong> port <strong>587</strong> with an <a href="https://support.google.com/accounts/answer/185833" target="_blank" class="text-primary-500 underline">App Password</a>.</p>
+      <p class="text-[11px] text-gray-500 mt-2">Para Gmail use <strong>smtp.gmail.com</strong> port <strong>587</strong> con una <a href="https://support.google.com/accounts/answer/185833" target="_blank" class="text-primary-500 underline">Contraseña de aplicación</a>.</p>
     </div>
 
     <!-- Google Drive -->
     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5 mb-6">
       <div class="flex items-center gap-3 mb-4">
         <div class="grid place-items-center w-10 h-10 rounded-lg bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300"><i data-lucide="cloud" class="w-5 h-5"></i></div>
-        <div><h3 class="font-semibold text-base">Google Drive</h3><p class="text-xs text-gray-500">Upload backups to Google Drive</p></div>
+        <div><h3 class="font-semibold text-base">Google Drive</h3><p class="text-xs text-gray-500">Suba copias de seguridad a Google Drive</p></div>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="md:col-span-2"><label class="text-xs font-medium block mb-1">Client ID</label><input name="gdrive_client_id" value="{{ settings.gdrive_client_id or '' }}" placeholder="123456789-xxxxx.apps.googleusercontent.com" class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm font-mono text-xs" /></div>
         <div class="md:col-span-2"><label class="text-xs font-medium block mb-1">Client Secret</label><input name="gdrive_client_secret" value="{{ settings.gdrive_client_secret or '' }}" placeholder="GOCSPX-xxxxxxxxxxxxxxxxxxxx" class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm font-mono text-xs" /></div>
       </div>
-      <p class="text-[11px] text-gray-500 mt-2">Create a <a href="https://console.cloud.google.com/apis/credentials" target="_blank" class="text-primary-500 underline">Google Cloud OAuth 2.0 Client ID</a> of type "Desktop app" with the Drive API enabled.</p>
+      <p class="text-[11px] text-gray-500 mt-2">Cree un <a href="https://console.cloud.google.com/apis/credentials" target="_blank" class="text-primary-500 underline">ID de cliente OAuth 2.0 de Google Cloud</a> del tipo «Aplicación para escritorio» con la API de Drive activada.</p>
     </div>
 
     <!-- Sticky save bar -->
     <div class="sticky bottom-4 flex items-center justify-end gap-3 bg-white dark:bg-gray-900 backdrop-blur border border-gray-200 dark:border-gray-800 rounded-xl p-3 shadow-lg">
-      <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] border border-emerald-200 text-emerald-700">All changes saved on submit</span>
-      <button type="submit" class="flex items-center gap-1.5 h-9 px-4 rounded-md bg-primary-500 hover:bg-primary-600 text-white text-sm font-medium"><i data-lucide="save" class="w-4 h-4"></i> Save Changes</button>
+      <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] border border-emerald-200 text-emerald-700">Todos los cambios se guardan al enviar</span>
+      <button type="submit" class="flex items-center gap-1.5 h-9 px-4 rounded-md bg-primary-500 hover:bg-primary-600 text-white text-sm font-medium"><i data-lucide="save" class="w-4 h-4"></i> Guardar cambios</button>
     </div>
   </form>
 </div>

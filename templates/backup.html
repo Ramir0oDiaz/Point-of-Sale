@@ -30,13 +30,13 @@
   <!-- Actions -->
   <div class="flex flex-wrap items-center gap-3">
     <form method="POST" action="/backup/create">
-      <button type="submit" class="flex items-center gap-1.5 h-9 px-4 rounded-md bg-primary-500 hover:bg-primary-600 text-white text-sm font-medium"><i data-lucide="camera" class="w-4 h-4"></i> Create Snapshot</button>
+      <button type="submit" class="flex items-center gap-1.5 h-9 px-4 rounded-md bg-primary-500 hover:bg-primary-600 text-white text-sm font-medium"><i data-lucide="camera" class="w-4 h-4"></i> Crear instantánea</button>
     </form>
     <a href="/backup/download" class="flex items-center gap-1.5 h-9 px-4 rounded-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-sm font-medium"><i data-lucide="download" class="w-4 h-4"></i> Download Current DB</a>
     {% if gdrive_connected %}
       <span class="flex items-center gap-1.5 h-9 px-3 rounded-md bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 text-xs font-medium"><i data-lucide="check-circle" class="w-4 h-4"></i> Google Drive Connected</span>
     {% else %}
-      <a href="/backup/auth/google" class="flex items-center gap-1.5 h-9 px-4 rounded-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-sm font-medium"><i data-lucide="cloud" class="w-4 h-4"></i> Connect to Google Drive</a>
+      <a href="/backup/auth/google" class="flex items-center gap-1.5 h-9 px-4 rounded-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-sm font-medium"><i data-lucide="cloud" class="w-4 h-4"></i> Conectar con Google Drive</a>
     {% endif %}
   </div>
 
@@ -47,7 +47,7 @@
       <span class="text-xs text-gray-500">{{ snapshots | length }} file{% if snapshots | length != 1 %}s{% endif %}</span>
     </div>
     {% if not snapshots %}
-    <div class="p-12 text-center text-gray-400"><i data-lucide="archive" class="w-8 h-8 mx-auto mb-2 opacity-50"></i><p>No snapshots yet. Click "Create Snapshot" above.</p></div>
+    <div class="p-12 text-center text-gray-400"><i data-lucide="archive" class="w-8 h-8 mx-auto mb-2 opacity-50"></i><p>Aún no hay instantáneas. Pulse «Crear instantánea» arriba.</p></div>
     {% else %}
     <div class="overflow-x-auto pos-scroll max-h-96">
       <table class="w-full text-sm">
@@ -70,11 +70,11 @@
                 <a href="/backup/download/{{ s.name }}" class="grid place-items-center w-8 h-8 rounded hover:bg-gray-100 dark:hover:bg-gray-800" title="Download"><i data-lucide="download" class="w-3.5 h-3.5"></i></a>
                 {% if gdrive_connected %}
                 <form method="POST" action="/backup/upload/{{ s.name }}">
-                  <button type="submit" class="grid place-items-center w-8 h-8 rounded hover:bg-gray-100 dark:hover:bg-gray-800" title="Upload to Google Drive"><i data-lucide="cloud-upload" class="w-3.5 h-3.5 text-sky-600"></i></button>
+                  <button type="submit" class="grid place-items-center w-8 h-8 rounded hover:bg-gray-100 dark:hover:bg-gray-800" title="Subir a Google Drive"><i data-lucide="cloud-upload" class="w-3.5 h-3.5 text-sky-600"></i></button>
                 </form>
                 {% endif %}
                 <form method="POST" action="/backup/delete/{{ s.name }}" onsubmit="return confirm('Delete {{ s.name }}?')">
-                  <button type="submit" class="grid place-items-center w-8 h-8 rounded hover:bg-red-50 dark:hover:bg-red-900/20 text-red-600" title="Delete"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                  <button type="submit" class="grid place-items-center w-8 h-8 rounded hover:bg-red-50 dark:hover:bg-red-900/20 text-red-600" title="Eliminar"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                 </form>
               </div>
             </td>
@@ -94,13 +94,13 @@
       <span class="text-xs text-gray-500">{{ gdrive_files | length }} file{% if gdrive_files | length != 1 %}s{% endif %}</span>
     </div>
     {% if not gdrive_files %}
-    <div class="p-12 text-center text-gray-400"><i data-lucide="cloud-off" class="w-8 h-8 mx-auto mb-2 opacity-50"></i><p>No backup files found on Google Drive. Upload one from the snapshots above.</p></div>
+    <div class="p-12 text-center text-gray-400"><i data-lucide="cloud-off" class="w-8 h-8 mx-auto mb-2 opacity-50"></i><p>No se encontraron copias de seguridad en Google Drive. Suba una desde las instantáneas de arriba.</p></div>
     {% else %}
     <div class="overflow-x-auto pos-scroll max-h-72">
       <table class="w-full text-sm">
         <thead class="bg-gray-50 dark:bg-gray-800/50 sticky top-0">
           <tr class="text-left text-[11px] font-semibold uppercase tracking-wide text-gray-500">
-            <th class="px-5 py-3">Name</th>
+            <th class="px-5 py-3">Nombre</th>
             <th class="px-5 py-3">Size</th>
             <th class="px-5 py-3">Uploaded</th>
             <th class="px-5 py-3">Drive ID</th>
@@ -127,8 +127,8 @@
     <i data-lucide="info" class="w-5 h-5 shrink-0 text-amber-600 mt-0.5"></i>
     <div>
       <p class="font-medium text-amber-800 dark:text-amber-300">Google Drive Setup</p>
-      <p class="text-amber-700 dark:text-amber-400 text-xs mt-1">Go to <strong>Settings → Google Drive</strong> section to enter your Client ID and Client Secret. Then click "Connect to Google Drive" above to authorize.</p>
-      <p class="text-amber-700 dark:text-amber-400 text-xs mt-1">You need a Google Cloud project with the Drive API enabled and an OAuth 2.0 Client ID of type "Desktop app".</p>
+      <p class="text-amber-700 dark:text-amber-400 text-xs mt-1">Vaya a la sección <strong>Configuración → Google Drive</strong> para introducir el ID de cliente y el secreto de cliente. Después pulse «Conectar con Google Drive» arriba para autorizar.</p>
+      <p class="text-amber-700 dark:text-amber-400 text-xs mt-1">Necesita un proyecto de Google Cloud con la API de Drive activada y un ID de cliente OAuth 2.0 del tipo «Aplicación para escritorio».</p>
     </div>
   </div>
 </div>

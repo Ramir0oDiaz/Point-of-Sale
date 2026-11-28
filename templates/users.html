@@ -7,7 +7,7 @@
 <div class="p-6 space-y-5 pos-view-enter">
   <div class="flex items-center justify-between">
     <p class="text-sm text-gray-500">{{ users | length }} user{% if users | length != 1 %}s{% endif %} registered</p>
-    <button onclick="openUserModal()" class="flex items-center gap-1.5 h-9 px-4 rounded-md bg-primary-500 hover:bg-primary-600 text-white text-sm font-medium"><i data-lucide="plus" class="w-4 h-4"></i> Add User</button>
+    <button onclick="openUserModal()" class="flex items-center gap-1.5 h-9 px-4 rounded-md bg-primary-500 hover:bg-primary-600 text-white text-sm font-medium"><i data-lucide="plus" class="w-4 h-4"></i> Añadir usuario</button>
   </div>
 
   <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
@@ -15,17 +15,17 @@
       <table class="w-full text-sm">
         <thead class="bg-gray-50 dark:bg-gray-800/50 sticky top-0">
           <tr class="text-left text-[11px] font-semibold uppercase tracking-wide text-gray-500">
-            <th class="px-4 py-3">User</th>
-            <th class="px-4 py-3">Email</th>
-            <th class="px-4 py-3">Role</th>
-            <th class="px-4 py-3 text-center">Status</th>
+            <th class="px-4 py-3">Usuario</th>
+            <th class="px-4 py-3">Correo electrónico</th>
+            <th class="px-4 py-3">Rol</th>
+            <th class="px-4 py-3 text-center">Estado</th>
             <th class="px-4 py-3">Joined</th>
             <th class="px-4 py-3 w-28"></th>
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
           {% if not users %}
-          <tr><td colspan="6" class="text-center text-gray-400 py-12">No users found</td></tr>
+          <tr><td colspan="6" class="text-center text-gray-400 py-12">No se encontraron usuarios</td></tr>
           {% endif %}
           {% for u in users %}
           <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50">
@@ -37,7 +37,7 @@
             </td>
             <td class="px-4 py-3 text-sm text-gray-500">{{ u.email }}</td>
             <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium {% if u.role == 'admin' %}bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300{% else %}bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300{% endif %}">{{ u.role | capitalize }}</span></td>
-            <td class="px-4 py-3 text-center">{% if u.is_active %}<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Active</span>{% else %}<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300">Inactive</span>{% endif %}</td>
+            <td class="px-4 py-3 text-center">{% if u.is_active %}<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Activo</span>{% else %}<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300">Inactivo</span>{% endif %}</td>
             <td class="px-4 py-3 text-xs text-gray-500">{{ u.created_at | date_short }}</td>
             <td class="px-4 py-3">
               <div class="flex items-center gap-1">
@@ -66,18 +66,18 @@
 <div id="userModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4 modal-overlay">
   <div class="bg-white dark:bg-gray-900 rounded-xl shadow-2xl max-w-md w-full modal-content">
     <div class="flex items-center justify-between p-5 border-b border-gray-100 dark:border-gray-800">
-      <h3 class="font-semibold text-lg" id="userModalTitle">Add New User</h3>
+      <h3 class="font-semibold text-lg" id="userModalTitle">Añadir nuevo usuario</h3>
       <button onclick="closeUserModal()" class="text-gray-400 hover:text-gray-700"><i data-lucide="x" class="w-5 h-5"></i></button>
     </div>
     <form id="userForm" method="POST" action="/users/new" class="p-5 space-y-4">
-      <div><label class="text-xs font-medium block mb-1">Full Name *</label><input name="name" id="u_name" required class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm" /></div>
-      <div><label class="text-xs font-medium block mb-1">Email *</label><input type="email" name="email" id="u_email" required class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm" /></div>
-      <div><label class="text-xs font-medium block mb-1">Password</label><input type="password" name="password" id="u_password" minlength="6" class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm" /><p class="text-[11px] text-gray-500 mt-0.5" id="u_pass_hint">Required for new users. Leave blank to keep current password when editing.</p></div>
-      <div><label class="text-xs font-medium block mb-1">Role</label><select name="role" id="u_role" class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm"><option value="cashier">Cashier</option><option value="admin">Admin</option></select></div>
+      <div><label class="text-xs font-medium block mb-1">Full Nombre *</label><input name="name" id="u_name" required class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm" /></div>
+      <div><label class="text-xs font-medium block mb-1">Correo electrónico *</label><input type="email" name="email" id="u_email" required class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm" /></div>
+      <div><label class="text-xs font-medium block mb-1">Contraseña</label><input type="password" name="password" id="u_password" minlength="6" class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm" /><p class="text-[11px] text-gray-500 mt-0.5" id="u_pass_hint">Obligatorio para usuarios nuevos. Déjelo en blanco para mantener la contraseña actual al editar.</p></div>
+      <div><label class="text-xs font-medium block mb-1">Rol</label><select name="role" id="u_role" class="w-full h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm"><option value="cashier">Cajero</option><option value="admin">Admin</option></select></div>
     </form>
     <div class="flex gap-2 p-5 pt-0">
-      <button onclick="closeUserModal()" class="flex-1 h-10 rounded-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-sm font-medium">Cancel</button>
-      <button onclick="document.getElementById('userForm').submit()" class="flex-1 h-10 rounded-md bg-primary-500 hover:bg-primary-600 text-white text-sm font-semibold">Save</button>
+      <button onclick="closeUserModal()" class="flex-1 h-10 rounded-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-sm font-medium">Cancelarar</button>
+      <button onclick="document.getElementById('userForm').submit()" class="flex-1 h-10 rounded-md bg-primary-500 hover:bg-primary-600 text-white text-sm font-semibold">Guardar</button>
     </div>
   </div>
 </div>
@@ -87,20 +87,20 @@ function openUserModal(user) {
   const form = document.getElementById('userForm');
   const hint = document.getElementById('u_pass_hint');
   if (user) {
-    document.getElementById('userModalTitle').textContent = 'Edit User';
+    document.getElementById('userModalTitle').textContent = 'Editar usuario';
     form.action = '/users/' + user.id + '/edit';
     document.getElementById('u_name').value = user.name;
     document.getElementById('u_email').value = user.email;
     document.getElementById('u_password').value = '';
     document.getElementById('u_password').required = false;
     document.getElementById('u_role').value = user.role;
-    hint.textContent = 'Leave blank to keep current password.';
+    hint.textContent = 'Déjelo en blanco para mantener la contraseña actual.';
   } else {
-    document.getElementById('userModalTitle').textContent = 'Add New User';
+    document.getElementById('userModalTitle').textContent = 'Añadir nuevo usuario';
     form.action = '/users/new';
     form.reset();
     document.getElementById('u_password').required = true;
-    hint.textContent = 'Required for new users. Leave blank to keep current password when editing.';
+    hint.textContent = 'Obligatorio para usuarios nuevos. Déjelo en blanco para mantener la contraseña actual al editar.';
   }
   document.getElementById('userModal').classList.remove('hidden');
   document.getElementById('userModal').classList.add('flex');

@@ -6,24 +6,24 @@
 {% block content %}
 <div class="p-6 space-y-5 pos-view-enter">
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-    <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 flex items-center gap-3"><div class="grid place-items-center w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 shrink-0"><i data-lucide="boxes" class="w-5 h-5"></i></div><div><p class="text-xs text-gray-500">Total Stock Units</p><p class="text-xl font-bold tabular-nums">{{ total_stock | int }}</p></div></div>
+    <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 flex items-center gap-3"><div class="grid place-items-center w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 shrink-0"><i data-lucide="boxes" class="w-5 h-5"></i></div><div><p class="text-xs text-gray-500">Unidades totales en stock</p><p class="text-xl font-bold tabular-nums">{{ total_stock | int }}</p></div></div>
     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 flex items-center gap-3"><div class="grid place-items-center w-10 h-10 rounded-lg bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300 shrink-0"><i data-lucide="package" class="w-5 h-5"></i></div><div><p class="text-xs text-gray-500">Inventory Value</p><p class="text-xl font-bold">{{ total_value | money }}</p></div></div>
-    <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 flex items-center gap-3"><div class="grid place-items-center w-10 h-10 rounded-lg bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300 shrink-0"><i data-lucide="alert-triangle" class="w-5 h-5"></i></div><div><p class="text-xs text-gray-500">Out of Stock</p><p class="text-xl font-bold tabular-nums">{{ out_of_stock }}</p></div></div>
-    <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 flex items-center gap-3"><div class="grid place-items-center w-10 h-10 rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 shrink-0"><i data-lucide="trending-down" class="w-5 h-5"></i></div><div><p class="text-xs text-gray-500">Low Stock</p><p class="text-xl font-bold tabular-nums">{{ low_count }}</p></div></div>
+    <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 flex items-center gap-3"><div class="grid place-items-center w-10 h-10 rounded-lg bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300 shrink-0"><i data-lucide="alert-triangle" class="w-5 h-5"></i></div><div><p class="text-xs text-gray-500">Sin existencias</p><p class="text-xl font-bold tabular-nums">{{ out_of_stock }}</p></div></div>
+    <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 flex items-center gap-3"><div class="grid place-items-center w-10 h-10 rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 shrink-0"><i data-lucide="trending-down" class="w-5 h-5"></i></div><div><p class="text-xs text-gray-500">Stock bajo</p><p class="text-xl font-bold tabular-nums">{{ low_count }}</p></div></div>
   </div>
 
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <div class="lg:col-span-2 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5">
-      <h3 class="font-semibold text-base mb-1">Inventory Value by Category</h3>
+      <h3 class="font-semibold text-base mb-1">Valor del inventario por categoría</h3>
       <p class="text-xs text-gray-500 mb-3">At cost · across {{ products | length }} products</p>
       <div class="h-56"><canvas id="invChart"></canvas></div>
     </div>
     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5">
-      <h3 class="font-semibold text-base mb-3">Quick Actions</h3>
+      <h3 class="font-semibold text-base mb-3">Acciones rápidas</h3>
       <div class="space-y-2">
-        <button onclick="setStockFilter('low')" class="w-full flex items-center gap-2 h-9 px-3 rounded-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-sm"><i data-lucide="alert-triangle" class="w-4 h-4 text-amber-500"></i> View Low Stock ({{ low_count }})</button>
-        <button onclick="setStockFilter('out')" class="w-full flex items-center gap-2 h-9 px-3 rounded-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-sm"><i data-lucide="trending-down" class="w-4 h-4 text-red-500"></i> View Out of Stock ({{ out_of_stock }})</button>
-        <button onclick="setStockFilter('all')" class="w-full flex items-center gap-2 h-9 px-3 rounded-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-sm"><i data-lucide="refresh-cw" class="w-4 h-4"></i> Show All Items</button>
+        <button onclick="setStockFilter('low')" class="w-full flex items-center gap-2 h-9 px-3 rounded-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-sm"><i data-lucide="alert-triangle" class="w-4 h-4 text-amber-500"></i> View Stock bajo ({{ low_count }})</button>
+        <button onclick="setStockFilter('out')" class="w-full flex items-center gap-2 h-9 px-3 rounded-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-sm"><i data-lucide="trending-down" class="w-4 h-4 text-red-500"></i> View Sin existencias ({{ out_of_stock }})</button>
+        <button onclick="setStockFilter('all')" class="w-full flex items-center gap-2 h-9 px-3 rounded-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-sm"><i data-lucide="refresh-cw" class="w-4 h-4"></i> Mostrar todos los artículos</button>
       </div>
     </div>
   </div>
@@ -31,15 +31,15 @@
   <div class="flex flex-wrap items-center gap-3">
     <div class="relative flex-1 min-w-64">
       <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none"></i>
-      <input id="invSearch" oninput="filterInventory()" placeholder="Search inventory..." class="w-full pl-9 h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 text-sm focus:border-primary-500 focus:outline-none" />
+      <input id="invSearch" oninput="filterInventory()" placeholder="Buscar inventario..." class="w-full pl-9 h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 text-sm focus:border-primary-500 focus:outline-none" />
     </div>
     <a href="?export=csv" target="_blank" class="flex items-center gap-1.5 h-9 px-3 rounded-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-xs font-medium"><i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV</a>
     <select id="invCatFilter" onchange="filterInventory()" class="h-9 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 text-sm">
-      <option value="all">All Categories</option>
+      <option value="all">Todas las categorías</option>
       {% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
     </select>
     <div class="flex gap-1.5">
-      {% for s in [('all', 'All Items'), ('out', 'Out of Stock'), ('low', 'Low Stock'), ('healthy', 'Healthy'), ('overstock', 'Overstock')] %}
+      {% for s in [('all', 'Todos los artículos'), ('out', 'Sin existencias'), ('low', 'Stock bajo'), ('healthy', 'Healthy'), ('overstock', 'Overstock')] %}
       <button onclick="setStockFilter('{{ s[0] }}')" id="stock-{{ s[0] }}" class="h-9 px-3 rounded-md text-xs font-medium {% if s[0] == 'all' %}bg-primary-500 text-white{% else %}border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800{% endif %}">{{ s[1] }}</button>
       {% endfor %}
     </div>
@@ -50,13 +50,13 @@
       <table class="w-full text-sm">
         <thead class="bg-gray-50 dark:bg-gray-800/50 sticky top-0">
           <tr class="text-left text-[11px] font-semibold uppercase tracking-wide text-gray-500">
-            <th class="px-4 py-3 w-72">Product</th>
-            <th class="px-4 py-3">Category</th>
-            <th class="px-4 py-3 text-center">Current Stock</th>
+            <th class="px-4 py-3 w-72">Producto</th>
+            <th class="px-4 py-3">Categoría</th>
+            <th class="px-4 py-3 text-center">Stock actual</th>
             <th class="px-4 py-3 text-center">Threshold</th>
-            <th class="px-4 py-3 text-center">Stock Level</th>
-            <th class="px-4 py-3 text-right">Stock Value</th>
-            <th class="px-4 py-3 text-center">Status</th>
+            <th class="px-4 py-3 text-center">Nivel de stock</th>
+            <th class="px-4 py-3 text-right">Valor del stock</th>
+            <th class="px-4 py-3 text-center">Estado</th>
             <th class="px-4 py-3 text-right">Adjust</th>
           </tr>
         </thead>
@@ -79,15 +79,15 @@
             <td class="px-4 py-3"><div class="w-24 h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden"><div class="h-full rounded-full {% if is_out %}bg-red-500{% elif is_low %}bg-amber-500{% else %}bg-primary-500{% endif %}" style="width: {{ stock_pct }}%"></div></div></td>
             <td class="px-4 py-3 text-right tabular-nums font-medium">{{ (p.cost * p.stock) | money }}</td>
             <td class="px-4 py-3 text-center">
-              {% if is_out %}<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300">Out of Stock</span>
-              {% elif is_low %}<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] bg-amber-500 text-white">Low Stock</span>
+              {% if is_out %}<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300">Sin existencias</span>
+              {% elif is_low %}<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] bg-amber-500 text-white">Stock bajo</span>
               {% elif is_over %}<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300">Overstock</span>
               {% else %}<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] border border-emerald-200 text-emerald-600">Healthy</span>{% endif %}
             </td>
             <td class="px-4 py-3">
               <div class="flex items-center justify-end gap-1">
-                <button onclick='openAdjust({{ p | tojson }})' class="grid place-items-center w-8 h-8 rounded border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800" title="Add stock"><i data-lucide="plus" class="w-3.5 h-3.5 text-emerald-600"></i></button>
-                <button onclick='openAdjust({{ p | tojson }})' class="grid place-items-center w-8 h-8 rounded border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800" title="Remove stock"><i data-lucide="minus" class="w-3.5 h-3.5 text-red-600"></i></button>
+                <button onclick='openAdjust({{ p | tojson }})' class="grid place-items-center w-8 h-8 rounded border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800" title="Añadir stock"><i data-lucide="plus" class="w-3.5 h-3.5 text-emerald-600"></i></button>
+                <button onclick='openAdjust({{ p | tojson }})' class="grid place-items-center w-8 h-8 rounded border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800" title="Retirar stock"><i data-lucide="minus" class="w-3.5 h-3.5 text-red-600"></i></button>
               </div>
             </td>
           </tr>
@@ -102,12 +102,12 @@
 <div id="adjustModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4 modal-overlay">
   <div class="bg-white dark:bg-gray-900 rounded-xl shadow-2xl max-w-md w-full modal-content">
     <div class="flex items-center justify-between p-5 border-b border-gray-100 dark:border-gray-800">
-      <h3 class="font-semibold text-lg">Adjust Stock</h3>
+      <h3 class="font-semibold text-lg">Ajustar stock</h3>
       <button onclick="closeAdjust()" class="text-gray-400 hover:text-gray-700"><i data-lucide="x" class="w-5 h-5"></i></button>
     </div>
     <form id="adjustForm" method="POST" class="p-5 space-y-4">
       <div class="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-3 text-sm space-y-1">
-        <div class="flex justify-between"><span class="text-gray-500">Current Stock</span><span class="font-bold tabular-nums" id="adjCurrent">—</span></div>
+        <div class="flex justify-between"><span class="text-gray-500">Stock actual</span><span class="font-bold tabular-nums" id="adjCurrent">—</span></div>
         <div class="flex justify-between"><span class="text-gray-500">Threshold</span><span class="tabular-nums" id="adjThreshold">—</span></div>
       </div>
       <input type="hidden" name="product_id" id="adjProductId" />
@@ -122,11 +122,11 @@
         </label>
         {% endfor %}
       </div>
-      <div><label class="text-xs font-medium block mb-1" id="adjLabel">Quantity to Add</label><input name="amount" type="number" min="0" required class="w-full text-lg font-semibold h-12 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 focus:border-primary-500 focus:outline-none" /></div>
-      <div><label class="text-xs font-medium block mb-1">Reason (optional)</label><textarea name="reason" rows="2" class="w-full rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-1.5 text-sm" placeholder="e.g. New shipment, damaged items..."></textarea></div>
+      <div><label class="text-xs font-medium block mb-1" id="adjLabel">Cantidad a añadir</label><input name="amount" type="number" min="0" required class="w-full text-lg font-semibold h-12 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 focus:border-primary-500 focus:outline-none" /></div>
+      <div><label class="text-xs font-medium block mb-1">Reason (optional)</label><textarea name="reason" rows="2" class="w-full rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-1.5 text-sm" placeholder="P. ej.: nuevo envío, artículos dañados..."></textarea></div>
     </form>
     <div class="flex gap-2 p-5 pt-0">
-      <button onclick="closeAdjust()" class="flex-1 h-10 rounded-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 text-sm font-medium">Cancel</button>
+      <button onclick="closeAdjust()" class="flex-1 h-10 rounded-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 text-sm font-medium">Cancelar</button>
       <button onclick="document.getElementById('adjustForm').submit()" class="flex-1 h-10 rounded-md bg-primary-500 hover:bg-primary-600 text-white text-sm font-semibold">Confirm</button>
     </div>
   </div>
@@ -164,7 +164,7 @@ function filterInventory() {
     const sku = row.dataset.productSku || '';
     const matchesSearch = !q || name.includes(q) || sku.includes(q);
     const matchesCat = cat === 'all' || row.dataset.productCat === cat;
-    const status = row.dataset.stockStatus;
+    const status = row.dataset.stockEstado;
     let matchesStock = stockFilter === 'all' || stockFilter === status;
     if (stockFilter === 'low') matchesStock = status === 'low' || status === 'out';
     row.style.display = (matchesSearch && matchesCat && matchesStock) ? '' : 'none';
@@ -213,7 +213,7 @@ document.querySelectorAll('.adj-radio').forEach(radio => {
       }
     });
     const t = radio.value;
-    document.getElementById('adjLabel').textContent = t === 'add' ? 'Quantity to Add' : t === 'remove' ? 'Quantity to Remove' : 'New Stock Level';
+    document.getElementById('adjLabel').textContent = t === 'add' ? 'Cantidad a añadir' : t === 'remove' ? 'Cantidad a retirar' : 'Nuevo nivel de stock';
   });
 });
 // Trigger initial styling

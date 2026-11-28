@@ -22,33 +22,33 @@
   <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6 space-y-5">
     <div class="flex items-center gap-3">
       <div class="w-10 h-10 rounded-lg bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300 grid place-items-center"><i data-lucide="cloud" class="w-5 h-5"></i></div>
-      <div><h3 class="font-semibold text-base">Step 1: Authorize</h3><p class="text-xs text-gray-500">Click the button below, sign in to Google, and grant access</p></div>
+      <div><h3 class="font-semibold text-base">Paso 1: Autorizar</h3><p class="text-xs text-gray-500">Pulse el botón de abajo, inicie sesión en Google y conceda acceso</p></div>
     </div>
     <a href="{{ auth_url }}" target="_blank" class="flex items-center justify-center gap-2 w-full h-11 rounded-md bg-primary-500 hover:bg-primary-600 text-white text-sm font-semibold transition-colors">
-      <i data-lucide="external-link" class="w-4 h-4"></i> Open Google Authorization
+      <i data-lucide="external-link" class="w-4 h-4"></i> Abrir autorización de Google
     </a>
 
     <div class="border-t border-gray-200 dark:border-gray-800 pt-5">
       <div class="flex items-center gap-3 mb-4">
         <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 grid place-items-center"><i data-lucide="key-round" class="w-5 h-5"></i></div>
-        <div><h3 class="font-semibold text-base">Step 2: Enter Code</h3><p class="text-xs text-gray-500">After authorizing, copy the code from Google and paste it below</p></div>
+        <div><h3 class="font-semibold text-base">Paso 2: Introducir código</h3><p class="text-xs text-gray-500">Tras autorizar, copie el código de Google y péguelo abajo</p></div>
       </div>
       <form method="POST" action="/backup/auth/google" class="space-y-3">
-        <input name="code" required autofocus placeholder="Paste the authorization code here"
+        <input name="code" required autofocus placeholder="Pegue aquí el código de autorización"
           class="w-full h-10 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm font-mono text-center focus:border-primary-500 focus:outline-none" />
         <button type="submit" class="w-full h-10 rounded-md bg-primary-500 hover:bg-primary-600 text-white text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors">
-          <i data-lucide="check-circle" class="w-4 h-4"></i> Complete Connection
+          <i data-lucide="check-circle" class="w-4 h-4"></i> Completar conexión
         </button>
       </form>
     </div>
   </div>
 
   <div class="bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 text-xs text-gray-500 space-y-1">
-    <p class="font-medium text-gray-700 dark:text-gray-300">Having trouble?</p>
-    <p>• Make sure your Google Cloud project has the <strong>Drive API</strong> enabled</p>
-    <p>• Use a <strong>Desktop app</strong> OAuth 2.0 Client ID, not a Web application</p>
-    <p>• If the code expires, just refresh this page and try again</p>
-    <p>• <a href="/backup" class="text-primary-500 hover:underline">Cancel and go back</a></p>
+    <p class="font-medium text-gray-700 dark:text-gray-300">¿Tiene problemas?</p>
+    <p>• Asegúrese de que su proyecto de Google Cloud tenga la <strong>API de Drive</strong> activada</p>
+    <p>• Use un <strong>ID de cliente OAuth 2.0 de «Aplicación para escritorio»</strong> , no una aplicación web</p>
+    <p>• Si el código caduca, actualice esta página e inténtelo de nuevo</p>
+    <p>• <a href="/backup" class="text-primary-500 hover:underline">Cancelarar y volver</a></p>
   </div>
 </div>
 {% endblock %}
