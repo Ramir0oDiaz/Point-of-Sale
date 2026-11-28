@@ -10,7 +10,7 @@
     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5 hover-card">
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
-          <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Today's Revenue</p>
+          <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Ingresos de hoy</p>
           <p class="mt-2 text-2xl font-bold tracking-tight">{{ stats.today_revenue | money }}</p>
           <div class="mt-2 flex items-center gap-1.5 text-xs">
             {% if stats.revenue_change >= 0 %}
@@ -32,7 +32,7 @@
     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5 hover-card">
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
-          <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Today's Orders</p>
+          <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Pedidos de hoy</p>
           <p class="mt-2 text-2xl font-bold tracking-tight">{{ stats.today_orders }}</p>
           <div class="mt-2 flex items-center gap-1.5 text-xs">
             <span class="text-gray-600 dark:text-gray-300 font-semibold">{{ stats.today_items }} items sold</span>
@@ -48,11 +48,11 @@
     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5 hover-card">
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
-          <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Inventory Value</p>
+          <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Valor del inventario</p>
           <p class="mt-2 text-2xl font-bold tracking-tight">{{ stats.inventory_value | money }}</p>
           <div class="mt-2 flex items-center gap-1.5 text-xs">
             <span class="text-gray-600 dark:text-gray-300 font-semibold">{{ stats.active_products }}/{{ stats.total_products }} active</span>
-            <span class="text-gray-500">· at cost</span>
+            <span class="text-gray-500">· a coste</span>
           </div>
         </div>
         <div class="grid place-items-center w-11 h-11 rounded-xl bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300 shrink-0">
@@ -64,14 +64,14 @@
     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5 hover-card">
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
-          <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Low Stock Alerts</p>
+          <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Alertas de stock bajo</p>
           <p class="mt-2 text-2xl font-bold tracking-tight">{{ stats.low_stock_count }}</p>
           <div class="mt-2 flex items-center gap-1.5 text-xs">
             {% if stats.low_stock_count > 0 %}
               <i data-lucide="trending-down" class="w-3.5 h-3.5 text-red-600"></i>
-              <span class="text-red-600 font-semibold">Needs restocking</span>
+              <span class="text-red-600 font-semibold">Necesita reposición</span>
             {% else %}
-              <span class="text-emerald-600 font-semibold">All healthy</span>
+              <span class="text-emerald-600 font-semibold">Todo en niveles saludables</span>
             {% endif %}
           </div>
         </div>
@@ -84,10 +84,10 @@
 
   <!-- Date filter -->
   <form method="GET" class="flex flex-wrap items-end gap-3">
-    <div><label class="text-[11px] font-medium text-gray-500 block mb-1">From</label><input type="date" name="date_from" value="{{ date_from }}" class="h-9 px-3 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm focus:border-primary-500 focus:outline-none" /></div>
-    <div><label class="text-[11px] font-medium text-gray-500 block mb-1">To</label><input type="date" name="date_to" value="{{ date_to }}" class="h-9 px-3 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm focus:border-primary-500 focus:outline-none" /></div>
-    <button type="submit" class="h-9 px-4 rounded-md bg-primary-500 text-white text-xs font-medium hover:bg-primary-600">Filter</button>
-    <a href="/" class="h-9 px-3 rounded-md border border-gray-200 dark:border-gray-700 text-xs font-medium hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center">Reset</a>
+    <div><label class="text-[11px] font-medium text-gray-500 block mb-1">Desde</label><input type="date" name="date_from" value="{{ date_from }}" class="h-9 px-3 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm focus:border-primary-500 focus:outline-none" /></div>
+    <div><label class="text-[11px] font-medium text-gray-500 block mb-1">Hasta</label><input type="date" name="date_to" value="{{ date_to }}" class="h-9 px-3 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm focus:border-primary-500 focus:outline-none" /></div>
+    <button type="submit" class="h-9 px-4 rounded-md bg-primary-500 text-white text-xs font-medium hover:bg-primary-600">Filtrar</button>
+    <a href="/" class="h-9 px-3 rounded-md border border-gray-200 dark:border-gray-700 text-xs font-medium hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center">Restablecer</a>
   </form>
 
   <!-- Charts row -->
@@ -95,7 +95,7 @@
     <div class="lg:col-span-2 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5">
       <div class="flex items-start justify-between mb-4">
         <div>
-          <h3 class="font-semibold text-base">Revenue Over Time</h3>
+          <h3 class="font-semibold text-base">Ingresos en el tiempo</h3>
           <p class="text-xs text-gray-500">{{ date_from }} to {{ date_to }} · {{ stats.period_revenue | money }} · {{ stats.period_orders }} orders</p>
         </div>
       </div>
@@ -103,7 +103,7 @@
     </div>
 
     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5">
-      <h3 class="font-semibold text-base mb-1">Sales by Category</h3>
+      <h3 class="font-semibold text-base mb-1">Ventas por categoría</h3>
       <p class="text-xs text-gray-500 mb-2">{{ date_from }} to {{ date_to }}</p>
       <div class="h-52"><canvas id="categoryChart"></canvas></div>
       <div class="space-y-1.5 mt-3">
@@ -121,17 +121,17 @@
   <!-- Hourly + Top products + Payment -->
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5">
-      <h3 class="font-semibold text-base mb-1">Today's Hourly Sales</h3>
+      <h3 class="font-semibold text-base mb-1">Ventas por hora de hoy</h3>
       <p class="text-xs text-gray-500 mb-3">{{ stats.today_orders }} orders · {{ stats.today_items }} items</p>
       <div class="h-64"><canvas id="hourlyChart"></canvas></div>
     </div>
 
     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5">
-      <h3 class="font-semibold text-base mb-1">Top Products</h3>
+      <h3 class="font-semibold text-base mb-1">Productos más vendidos</h3>
       <p class="text-xs text-gray-500 mb-3">By revenue · {{ date_from }} to {{ date_to }}</p>
       <div class="space-y-3 max-h-72 overflow-y-auto pos-scroll">
         {% if not top_products %}
-        <p class="text-sm text-gray-400 py-8 text-center">No sales yet</p>
+        <p class="text-sm text-gray-400 py-8 text-center">Aún no hay ventas</p>
         {% endif %}
         {% for p in top_products %}
         <div class="flex items-center gap-3">
@@ -147,11 +147,11 @@
     </div>
 
     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5">
-      <h3 class="font-semibold text-base mb-3">Payment Methods</h3>
+      <h3 class="font-semibold text-base mb-3">Métodos de pago</h3>
       <p class="text-xs text-gray-500 mb-2">{{ date_from }} to {{ date_to }}</p>
       <div class="space-y-3">
         {% if not payment_breakdown %}
-        <p class="text-sm text-gray-400 py-8 text-center">No payments yet</p>
+        <p class="text-sm text-gray-400 py-8 text-center">Aún no hay pagos</p>
         {% endif %}
         {% for p in payment_breakdown %}
         {% set pct = (p.total / stats.period_revenue * 100) if stats.period_revenue > 0 else 0 %}
@@ -184,15 +184,15 @@
     <div class="lg:col-span-2 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
       <div class="flex items-center justify-between p-5 pb-3">
         <div>
-          <h3 class="font-semibold text-base">Recent Orders</h3>
-          <p class="text-xs text-gray-500">Latest transactions</p>
+          <h3 class="font-semibold text-base">Pedidos recientes</h3>
+          <p class="text-xs text-gray-500">Últimas transacciones</p>
         </div>
-        <a href="/orders" class="text-xs text-primary-600 hover:underline">View all →</a>
+        <a href="/orders" class="text-xs text-primary-600 hover:underline">Ver todo →</a>
       </div>
       <div class="px-5 pb-2 grid grid-cols-12 gap-2 text-[11px] font-semibold uppercase tracking-wide text-gray-500 border-b border-gray-100 dark:border-gray-800 pb-2">
-        <div class="col-span-3">Order #</div>
-        <div class="col-span-4">Customer</div>
-        <div class="col-span-2">Payment</div>
+        <div class="col-span-3">Pedido #</div>
+        <div class="col-span-4">Cliente</div>
+        <div class="col-span-2">Pago</div>
         <div class="col-span-2 text-right">Total</div>
         <div class="col-span-1 text-right">When</div>
       </div>
@@ -212,14 +212,14 @@
     <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
       <div class="flex items-center justify-between p-5 pb-3">
         <div>
-          <h3 class="font-semibold text-base flex items-center gap-2"><i data-lucide="alert-triangle" class="w-4 h-4 text-amber-500"></i> Low Stock</h3>
+          <h3 class="font-semibold text-base flex items-center gap-2"><i data-lucide="alert-triangle" class="w-4 h-4 text-amber-500"></i> Stock bajo</h3>
           <p class="text-xs text-gray-500">{{ stats.low_stock_count }} items need attention</p>
         </div>
-        <a href="/inventory" class="text-xs text-primary-600 hover:underline">Manage →</a>
+        <a href="/inventory" class="text-xs text-primary-600 hover:underline">Gestionar →</a>
       </div>
       <div class="divide-y divide-gray-50 dark:divide-gray-800 max-h-72 overflow-y-auto pos-scroll">
         {% if not low_stock %}
-        <p class="text-sm text-gray-400 py-8 text-center">All stock levels healthy</p>
+        <p class="text-sm text-gray-400 py-8 text-center">Todos los niveles de stock son saludables</p>
         {% endif %}
         {% for p in low_stock %}
         <div class="px-5 py-3 flex items-center justify-between gap-3">
@@ -241,7 +241,7 @@
 <div id="orderModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4 modal-overlay">
   <div class="bg-white dark:bg-gray-900 rounded-xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto pos-scroll modal-content">
     <div class="flex items-center justify-between p-5 border-b border-gray-100 dark:border-gray-800">
-      <h3 class="font-semibold text-lg flex items-center gap-2"><i data-lucide="receipt" class="w-5 h-5"></i> Order Details</h3>
+      <h3 class="font-semibold text-lg flex items-center gap-2"><i data-lucide="receipt" class="w-5 h-5"></i> Detalle del pedido</h3>
       <button onclick="closeOrderModal()" class="text-gray-400 hover:text-gray-700"><i data-lucide="x" class="w-5 h-5"></i></button>
     </div>
     <div id="orderModalBody" class="p-5"></div>
@@ -259,7 +259,7 @@ new Chart(revCtx, {
   data: {
     labels: dailySales.map(d => d.label),
     datasets: [{
-      label: 'Revenue',
+      label: 'Ingresos',
       data: dailySales.map(d => d.sales),
       borderColor: '#10b981',
       backgroundColor: 'rgba(16, 185, 129, 0.15)',
@@ -332,11 +332,11 @@ async function viewOrder(orderId) {
   const body = document.getElementById('orderModalBody');
   body.innerHTML = `
     <div class="grid grid-cols-2 gap-3 text-sm mb-4">
-      <div><p class="text-xs text-gray-500">Order #</p><p class="font-mono font-medium">${order.order_number}</p></div>
-      <div><p class="text-xs text-gray-500">Date</p><p class="font-medium">${new Date(order.created_at).toLocaleString()}</p></div>
-      <div><p class="text-xs text-gray-500">Customer</p><p class="font-medium">${order.customer_name}</p></div>
-      <div><p class="text-xs text-gray-500">Cashier</p><p class="font-medium">${order.cashier_name}</p></div>
-      <div><p class="text-xs text-gray-500">Payment</p><p class="font-medium capitalize">${order.payment_method}</p></div>
+      <div><p class="text-xs text-gray-500">Pedido #</p><p class="font-mono font-medium">${order.order_number}</p></div>
+      <div><p class="text-xs text-gray-500">Fecha</p><p class="font-medium">${new Date(order.created_at).toLocaleString()}</p></div>
+      <div><p class="text-xs text-gray-500">Cliente</p><p class="font-medium">${order.customer_name}</p></div>
+      <div><p class="text-xs text-gray-500">Cajero</p><p class="font-medium">${order.cashier_name}</p></div>
+      <div><p class="text-xs text-gray-500">Pago</p><p class="font-medium capitalize">${order.payment_method}</p></div>
     </div>
     <div class="border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden mb-4">
       ${order.items.map(i => `
@@ -350,7 +350,7 @@ async function viewOrder(orderId) {
     <div class="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-4 space-y-1.5 text-sm">
       <div class="flex justify-between"><span class="text-gray-500">Subtotal</span><span class="tabular-nums">${symbol}${order.subtotal.toFixed(2)}</span></div>
       <div class="flex justify-between"><span class="text-gray-500">Tax (${order.tax_rate}%)</span><span class="tabular-nums">${symbol}${order.tax.toFixed(2)}</span></div>
-      ${order.discount > 0 ? `<div class="flex justify-between"><span class="text-gray-500">Discount</span><span class="text-red-600 tabular-nums">-${symbol}${order.discount.toFixed(2)}</span></div>` : ''}
+      ${order.discount > 0 ? `<div class="flex justify-between"><span class="text-gray-500">Descuento</span><span class="text-red-600 tabular-nums">-${symbol}${order.discount.toFixed(2)}</span></div>` : ''}
       <div class="flex justify-between font-bold text-base pt-2 border-t border-gray-200 dark:border-gray-700"><span>Total</span><span class="text-primary-600 tabular-nums">${symbol}${order.total.toFixed(2)}</span></div>
     </div>
   `;

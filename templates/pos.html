@@ -10,17 +10,17 @@
     <div class="px-6 pt-4 pb-3 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
       <div class="relative mb-2">
         <i data-lucide="scan" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-primary-500 pointer-events-none"></i>
-        <input id="barcodeInput" placeholder="Scan barcode..."
+        <input id="barcodeInput" placeholder="Escanear código de barras..."
           class="w-full pl-9 pr-4 h-10 rounded-md border-2 border-primary-200 dark:border-primary-800 bg-primary-50 dark:bg-primary-900/20 text-sm font-mono focus:border-primary-500 focus:outline-none placeholder:text-gray-400" />
       </div>
       <div class="relative mb-3">
         <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none"></i>
-        <input id="productSearch" oninput="filterProducts()" placeholder="Search products by name, SKU or barcode..."
+        <input id="productSearch" oninput="filterProducts()" placeholder="Buscar productos por nombre, SKU o código de barras..."
           class="w-full pl-9 pr-4 h-10 rounded-md border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-sm focus:border-primary-500 focus:outline-none" />
       </div>
       <div class="flex items-center gap-2 overflow-x-auto pos-scroll pb-1" id="categoryTabs">
         <button onclick="setCategory('all')" data-cat="all"
-          class="shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium bg-primary-500 text-white">All <span class="text-[10px] rounded-full px-1.5 py-0.5 bg-white/20">{{ products | length }}</span></button>
+          class="shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium bg-primary-500 text-white">Todos <span class="text-[10px] rounded-full px-1.5 py-0.5 bg-white/20">{{ products | length }}</span></button>
         {% for c in categories %}
         <button onclick="setCategory('{{ c.id }}')" data-cat="{{ c.id }}"
           class="shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50">
@@ -69,7 +69,7 @@
       <div class="flex items-center gap-2">
         <i data-lucide="shopping-cart" class="w-4 h-4"></i>
         <span class="font-semibold text-sm">Current Sale</span>
-        <span id="cartCount" class="hidden text-[10px] bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded-full">0 items</span>
+        <span id="cartCount" class="hidden text-[10px] bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded-full">0 artículos</span>
       </div>
       <button onclick="clearCart()" id="clearBtn" class="hidden text-xs text-red-600 hover:text-red-700 font-medium">Clear</button>
     </div>
@@ -81,11 +81,11 @@
           <div class="flex-1 min-w-0"><p id="customerTagName" class="text-xs font-medium truncate"></p><p id="customerTagPhone" class="text-[10px] text-gray-500 truncate"></p></div>
           <button onclick="clearCustomer()" class="grid place-items-center w-5 h-5 rounded hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-500"><i data-lucide="x" class="w-3 h-3"></i></button>
         </div>
-        <input id="customerSearch" placeholder="Search customer by name or phone..."
+        <input id="customerSearch" placeholder="Buscar cliente por nombre o teléfono..."
           class="w-full h-9 text-xs rounded-md border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-2 focus:border-primary-500 focus:outline-none" />
         <div id="customerDropdown" class="hidden absolute top-full left-0 right-0 z-20 mt-1 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-md shadow-lg max-h-48 overflow-y-auto pos-scroll"></div>
       </div>
-      <div id="noCustomers" class="text-[10px] text-gray-400 mt-1 hidden">No customers matching</div>
+      <div id="noCustomers" class="text-[10px] text-gray-400 mt-1 hidden">Ningún cliente coincide</div>
     </div>
 
     <div class="flex-1 overflow-y-auto pos-scroll">
@@ -94,7 +94,7 @@
           <div>
             <i data-lucide="shopping-cart" class="w-10 h-10 mx-auto mb-2 opacity-30"></i>
             <p class="text-sm font-medium">Empty cart</p>
-            <p class="text-xs mt-1">Tap products to start a sale</p>
+            <p class="text-xs mt-1">Toque productos para iniciar una venta</p>
           </div>
         </div>
       </div>
@@ -105,7 +105,7 @@
         <div class="flex items-center justify-between text-sm"><span class="text-gray-500">Subtotal</span><span id="subtotal" class="font-medium tabular-nums">{{ 0 | money }}</span></div>
         <div class="flex items-center justify-between text-sm"><span class="text-gray-500">Tax ({{ settings.tax_rate }}%)</span><span id="tax" class="font-medium tabular-nums">{{ 0 | money }}</span></div>
         <div class="flex items-center justify-between text-sm">
-          <span class="text-gray-500 flex items-center gap-1"><i data-lucide="percent" class="w-3 h-3"></i> Discount</span>
+          <span class="text-gray-500 flex items-center gap-1"><i data-lucide="percent" class="w-3 h-3"></i> Descuento</span>
           <input id="discountInput" type="number" min="0" step="0.01" value="0" oninput="updateTotals()"
             class="w-24 h-7 text-right tabular-nums rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-2 text-sm focus:border-primary-500 focus:outline-none" placeholder="0.00" />
         </div>
@@ -130,7 +130,7 @@
 <div id="checkoutModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4 modal-overlay">
   <div class="bg-white dark:bg-gray-900 rounded-xl shadow-2xl max-w-md w-full modal-content">
     <div class="flex items-center justify-between p-5 border-b border-gray-100 dark:border-gray-800">
-      <h3 class="font-semibold text-lg">Complete Payment</h3>
+      <h3 class="font-semibold text-lg">Completar pago</h3>
       <button onclick="closeCheckout()" class="text-gray-400 hover:text-gray-700"><i data-lucide="x" class="w-5 h-5"></i></button>
     </div>
     <div class="p-5 space-y-4">
@@ -147,25 +147,25 @@
 
       <div class="bg-gray-50 dark:bg-gray-800/50 rounded-xl p-4 space-y-1.5">
         <div class="flex justify-between text-sm"><span class="text-gray-500">Subtotal</span><span class="tabular-nums" id="coSubtotal">{{ 0 | money }}</span></div>
-        <div class="flex justify-between text-sm"><span class="text-gray-500">Tax</span><span class="tabular-nums" id="coTax">{{ 0 | money }}</span></div>
-        <div class="flex justify-between text-sm hidden" id="coDiscRow"><span class="text-gray-500">Discount</span><span class="text-red-600 tabular-nums" id="coDiscount">-{{ 0 | money }}</span></div>
-        <div class="border-t border-gray-200 dark:border-gray-700 pt-2 flex justify-between font-semibold text-base"><span>Total Due</span><span class="text-primary-600 tabular-nums" id="coTotal">{{ 0 | money }}</span></div>
+        <div class="flex justify-between text-sm"><span class="text-gray-500">Impuesto</span><span class="tabular-nums" id="coTax">{{ 0 | money }}</span></div>
+        <div class="flex justify-between text-sm hidden" id="coDiscRow"><span class="text-gray-500">Descuento</span><span class="text-red-600 tabular-nums" id="coDiscount">-{{ 0 | money }}</span></div>
+        <div class="border-t border-gray-200 dark:border-gray-700 pt-2 flex justify-between font-semibold text-base"><span>Total a pagar</span><span class="text-primary-600 tabular-nums" id="coTotal">{{ 0 | money }}</span></div>
       </div>
 
       <div id="cashSection" class="space-y-2">
-        <label class="text-xs font-medium text-gray-600">Cash Received</label>
+        <label class="text-xs font-medium text-gray-600">Efectivo recibido</label>
         <input id="paidAmount" type="number" min="0" step="0.01" oninput="updateChange()"
           class="w-full text-lg font-semibold h-12 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 focus:border-primary-500 focus:outline-none" />
         <div id="changeRow" class="hidden flex justify-between bg-emerald-50 dark:bg-emerald-900/20 rounded-lg px-3 py-2 text-sm">
-          <span class="text-emerald-700 dark:text-emerald-400">Change Due</span>
+          <span class="text-emerald-700 dark:text-emerald-400">Cambio a devolver</span>
           <span class="font-bold text-emerald-700 dark:text-emerald-400 tabular-nums" id="changeAmount">{{ 0 | money }}</span>
         </div>
         <div class="flex gap-2" id="quickCash"></div>
       </div>
     </div>
     <div class="flex gap-2 p-5 pt-0">
-      <button onclick="closeCheckout()" class="flex-1 h-10 rounded-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-sm font-medium">Cancel</button>
-      <button onclick="processSale()" id="processBtn" class="flex-1 h-10 rounded-md bg-primary-500 hover:bg-primary-600 text-white text-sm font-semibold">Complete Sale</button>
+      <button onclick="closeCheckout()" class="flex-1 h-10 rounded-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-sm font-medium">Cancelarar</button>
+      <button onclick="processSale()" id="processBtn" class="flex-1 h-10 rounded-md bg-primary-500 hover:bg-primary-600 text-white text-sm font-semibold">Completar venta</button>
     </div>
   </div>
 </div>
@@ -177,13 +177,13 @@
       <div class="w-14 h-14 rounded-full bg-emerald-100 dark:bg-emerald-900/40 grid place-items-center mx-auto mb-2">
         <i data-lucide="check-circle-2" class="w-8 h-8 text-emerald-600"></i>
       </div>
-      <h3 class="text-lg font-semibold">Payment Successful</h3>
-      <p class="text-xs text-gray-500" id="receiptOrderNumber">Order</p>
+      <h3 class="text-lg font-semibold">Pago realizado correctamente</h3>
+      <p class="text-xs text-gray-500" id="receiptOrderNumber">Pedido</p>
     </div>
     <div id="receiptBody" class="px-5 pb-5"></div>
     <div class="flex gap-2 px-5 pb-5">
-      <button onclick="window.print()" class="flex-1 h-10 rounded-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 text-sm font-medium flex items-center justify-center gap-1"><i data-lucide="printer" class="w-4 h-4"></i> Print</button>
-      <button onclick="closeReceipt()" class="flex-1 h-10 rounded-md bg-primary-500 hover:bg-primary-600 text-white text-sm font-semibold">New Sale</button>
+      <button onclick="window.print()" class="flex-1 h-10 rounded-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 text-sm font-medium flex items-center justify-center gap-1"><i data-lucide="printer" class="w-4 h-4"></i> Imprimir</button>
+      <button onclick="closeReceipt()" class="flex-1 h-10 rounded-md bg-primary-500 hover:bg-primary-600 text-white text-sm font-semibold">Nueva venta</button>
     </div>
   </div>
 </div>
